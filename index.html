@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de administración</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pink: "#F9A8D4",
+            lilac: "#C4B5FD",
+            sky: "#7DD3FC",
+            mint: "#A7F3D0",
+            yellow: "#FDE68A"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="min-h-screen bg-gray-50 text-gray-800">
+
+  <main class="max-w-5xl mx-auto px-4 py-8 sm:px-6 sm:py-12">
+
+    <!-- HEADER -->
+    <header class="mb-8 sm:mb-10">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-2xl bg-pink-100 flex items-center justify-center text-pink-600">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor"
+               viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+                  stroke-width="1.8"
+                  d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+          </svg>
+        </div>
+
+        <div>
+          <p class="font-bold text-gray-900">Estética Infantil</p>
+          <p class="text-xs text-gray-400">Panel de administración</p>
+        </div>
+      </div>
+
+      <p class="text-sm font-medium text-pink-500 mb-2">
+        PROTOTIPO DEL SISTEMA
+      </p>
+
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">
+        Bienvenido al panel
+      </h1>
+
+      <p class="text-sm sm:text-base text-gray-500 mt-2 max-w-xl">
+        Explora las diferentes secciones del sistema para visualizar
+        cómo se administrarán las ventas, estilistas y pagos de la sucursal.
+      </p>
+    </header>
+
+    <!-- SECTION -->
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-semibold text-gray-900">Módulos disponibles</h2>
+      <span class="text-xs text-gray-400">Demo navegable</span>
+    </div>
+
+    <!-- MODULES -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+      <!-- DASHBOARD -->
+      <a href="dashboard_estetica.html"
+         class="group bg-white border border-gray-100 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-pink-200 transition">
+
+        <div class="flex items-start justify-between">
+          <div class="w-12 h-12 rounded-xl bg-pink-100 text-pink-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="1.8"
+                    d="M3 3v18h18M7 14l4-4 4 4 6-7"/>
+            </svg>
+          </div>
+          <span class="text-gray-300 group-hover:text-pink-500 transition">↗</span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 mt-5">Dashboard</h3>
+        <p class="text-sm text-gray-500 mt-1">
+          Resumen de ventas, ingresos, métodos de pago y rendimiento de la sucursal.
+        </p>
+
+        <p class="text-xs font-semibold text-pink-600 mt-5">
+          Abrir dashboard →
+        </p>
+      </a>
+
+      <!-- SALES -->
+      <a href="venta_nueva.html"
+         class="group bg-white border border-gray-100 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-purple-200 transition">
+
+        <div class="flex items-start justify-between">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="1.8"
+                    d="M4 5h16v14H4zM8 9h8M8 13h5"/>
+            </svg>
+          </div>
+          <span class="text-gray-300 group-hover:text-purple-500 transition">↗</span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 mt-5">Registrar venta</h3>
+        <p class="text-sm text-gray-500 mt-1">
+          Flujo para seleccionar estilista, cliente, servicios y método de pago.
+        </p>
+
+        <p class="text-xs font-semibold text-purple-600 mt-5">
+          Abrir ventas →
+        </p>
+      </a>
+
+      <!-- STAFF -->
+      <a href="estilista_detalle.html"
+         class="group bg-white border border-gray-100 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-blue-200 transition">
+
+        <div class="flex items-start justify-between">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="1.8"
+                    d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M10 11a4 4 0 100-8 4 4 0 000 8zM20 8v6M23 11h-6"/>
+            </svg>
+          </div>
+          <span class="text-gray-300 group-hover:text-blue-500 transition">↗</span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 mt-5">Estilistas</h3>
+        <p class="text-sm text-gray-500 mt-1">
+          Consulta el rendimiento, ventas, comisiones y propinas de cada estilista.
+        </p>
+
+        <p class="text-xs font-semibold text-blue-600 mt-5">
+          Ver estilistas →
+        </p>
+      </a>
+
+      <!-- PAYMENTS -->
+      <a href="pagos.html"
+         class="group bg-white border border-gray-100 rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-green-200 transition">
+
+        <div class="flex items-start justify-between">
+          <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                 viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    stroke-width="1.8"
+                    d="M3 7h18v12H3zM3 10h18M7 15h4"/>
+            </svg>
+          </div>
+          <span class="text-gray-300 group-hover:text-green-500 transition">↗</span>
+        </div>
+
+        <h3 class="font-bold text-gray-900 mt-5">Pagos</h3>
+        <p class="text-sm text-gray-500 mt-1">
+          Historial de retiros, anticipos y liquidaciones de las estilistas.
+        </p>
+
+        <p class="text-xs font-semibold text-green-600 mt-5">
+          Abrir pagos →
+        </p>
+      </a>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="mt-10 pt-5 border-t border-gray-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <p class="text-xs text-gray-400">
+        Sistema de administración · Estética Infantil
+      </p>
+      <p class="text-xs text-gray-400">
+        Versión de demostración
+      </p>
+    </footer>
+
+  </main>
+
+</body>
+</html>

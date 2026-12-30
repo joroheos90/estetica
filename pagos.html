@@ -1,0 +1,504 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagos</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pink: "#F9A8D4",
+            lilac: "#C4B5FD",
+            sky: "#7DD3FC",
+            mint: "#A7F3D0",
+            yellow: "#FDE68A"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<div class="max-w-6xl mx-auto px-3 py-4 sm:px-6 sm:py-8">
+
+  <!-- HEADER -->
+  <header class="mb-4">
+    <a href="dashboard_estetica.html"
+       class="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-gray-700 mb-2">
+      ← Dashboard
+    </a>
+
+    <h1 class="text-xl sm:text-2xl font-bold">Pagos</h1>
+    <p class="text-xs sm:text-sm text-gray-500 mt-0.5">
+      Retiros y liquidaciones
+    </p>
+  </header>
+
+  <!-- FILTERS -->
+  <section class="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4 mb-3">
+
+    <div class="flex items-center justify-between gap-2 mb-3">
+      <h2 class="font-semibold text-sm">Filtros</h2>
+
+      <button id="clearFilters"
+              class="text-xs text-gray-400 hover:text-gray-700">
+        Limpiar
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-2.5">
+
+      <div class="col-span-2 md:col-span-1">
+        <label for="staffFilter" class="block text-xs text-gray-500 mb-1">
+          Estilista
+        </label>
+
+        <select id="staffFilter"
+                class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-pink">
+          <option value="all">Todas</option>
+          <option value="1">Mariana López</option>
+          <option value="2">Fernanda Ruiz</option>
+          <option value="3">Valeria Gómez</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="typeFilter" class="block text-xs text-gray-500 mb-1">
+          Movimiento
+        </label>
+
+        <select id="typeFilter"
+                class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-pink">
+          <option value="all">Todos</option>
+          <option value="retiro">Retiros</option>
+          <option value="liquidacion">Liquidaciones</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="periodFilter" class="block text-xs text-gray-500 mb-1">
+          Periodo
+        </label>
+
+        <select id="periodFilter"
+                class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-pink">
+          <option value="week">Esta semana</option>
+          <option value="previous">Semana anterior</option>
+          <option value="month">Este mes</option>
+          <option value="all">Todo</option>
+          <option value="custom">Personalizado</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- CUSTOM DATES -->
+    <div id="customDates" class="hidden grid grid-cols-2 gap-2.5 mt-3">
+
+      <div>
+        <label for="dateFrom" class="block text-xs text-gray-500 mb-1">
+          Desde
+        </label>
+        <input id="dateFrom" type="date"
+               class="w-full min-w-0 border border-gray-200 rounded-xl px-2.5 py-2.5 text-sm">
+      </div>
+
+      <div>
+        <label for="dateTo" class="block text-xs text-gray-500 mb-1">
+          Hasta
+        </label>
+        <input id="dateTo" type="date"
+               class="w-full min-w-0 border border-gray-200 rounded-xl px-2.5 py-2.5 text-sm">
+      </div>
+
+      <p id="dateError" class="hidden col-span-2 text-xs text-red-500">
+        Revisa el rango de fechas.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="grid grid-cols-2 gap-2.5 mb-4">
+
+    <div class="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4">
+      <p class="text-xs text-gray-500">Total pagado</p>
+      <p id="totalPaid" class="text-xl sm:text-2xl font-bold mt-1 tabular-nums">
+        $0
+      </p>
+      <p class="text-[11px] text-gray-400 mt-0.5">
+        Movimientos filtrados
+      </p>
+    </div>
+
+    <div class="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4">
+      <p class="text-xs text-gray-500">Pendiente</p>
+      <p id="totalPending" class="text-xl sm:text-2xl font-bold text-orange-500 mt-1 tabular-nums">
+        $0
+      </p>
+      <p class="text-[11px] text-gray-400 mt-0.5">
+        Saldo actual
+      </p>
+    </div>
+
+  </section>
+
+  <!-- MOVEMENTS -->
+  <section class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+
+    <div class="px-3 py-3 sm:p-4 border-b border-gray-100 flex items-center justify-between">
+      <div>
+        <h2 class="font-semibold text-sm">Movimientos</h2>
+        <p id="resultCount" class="text-xs text-gray-400 mt-0.5">
+          0 movimientos
+        </p>
+      </div>
+    </div>
+
+    <div id="tableContainer" class="overflow-x-auto">
+
+      <table class="w-full min-w-[600px] text-sm text-left">
+
+        <thead class="bg-gray-50 text-xs text-gray-400">
+          <tr>
+            <th class="px-3 sm:px-5 py-2.5 font-medium">Estilista</th>
+            <th class="px-3 sm:px-5 py-2.5 font-medium">Tipo</th>
+            <th class="px-3 sm:px-5 py-2.5 font-medium">Fecha</th>
+            <th class="px-3 sm:px-5 py-2.5 font-medium">Nota</th>
+            <th class="px-3 sm:px-5 py-2.5 font-medium text-right">Importe</th>
+            <th class="px-3 sm:px-5 py-2.5"></th>
+          </tr>
+        </thead>
+
+        <tbody id="movementRows" class="divide-y divide-gray-100"></tbody>
+
+      </table>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden text-center py-10 px-4">
+      <p class="font-medium text-sm">Sin movimientos</p>
+      <p class="text-xs text-gray-400 mt-1">
+        Prueba con otros filtros.
+      </p>
+    </div>
+
+  </section>
+
+  <p class="text-[11px] text-gray-400 text-center mt-3">
+    Datos de ejemplo.
+  </p>
+
+</div>
+
+<!-- MOVEMENT MODAL -->
+<div id="movementModal"
+     class="hidden fixed inset-0 z-50 bg-black/40 p-3 flex items-center justify-center">
+
+  <div class="bg-white rounded-2xl w-full max-w-sm shadow-xl overflow-hidden">
+
+    <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between">
+      <h3 class="font-semibold text-sm">Detalle del movimiento</h3>
+
+      <button id="closeModal"
+              class="w-8 h-8 rounded-lg hover:bg-gray-100 text-gray-400">
+        ✕
+      </button>
+    </div>
+
+    <div id="modalContent" class="p-4"></div>
+
+    <div class="px-4 py-3 border-t border-gray-100">
+      <button id="closeModalBottom"
+              class="w-full bg-gray-900 text-white rounded-xl py-2.5 text-sm font-medium hover:bg-gray-800">
+        Cerrar
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // DATOS DE EJEMPLO
+
+  const staff = [
+    { id: 1, name: "Mariana López", pending: 3350 },
+    { id: 2, name: "Fernanda Ruiz", pending: 2800 },
+    { id: 3, name: "Valeria Gómez", pending: 2050 }
+  ];
+
+  const movements = [
+    { id: 1, staffId: 1, type: "retiro", amount: 500, date: "2026-12-29", note: "Anticipo" },
+    { id: 2, staffId: 2, type: "retiro", amount: 300, date: "2026-12-29", note: "Anticipo" },
+    { id: 3, staffId: 3, type: "retiro", amount: 400, date: "2026-12-28", note: "Anticipo" },
+    { id: 4, staffId: 1, type: "liquidacion", amount: 1500, date: "2026-12-28", note: "Liquidación semanal" },
+    { id: 5, staffId: 2, type: "liquidacion", amount: 2800, date: "2026-12-27", note: "Liquidación semanal" },
+    { id: 6, staffId: 3, type: "retiro", amount: 300, date: "2026-12-26", note: "Anticipo" },
+    { id: 7, staffId: 1, type: "retiro", amount: 250, date: "2026-12-23", note: "Anticipo" },
+    { id: 8, staffId: 2, type: "retiro", amount: 200, date: "2026-12-22", note: "Anticipo" },
+    { id: 9, staffId: 3, type: "liquidacion", amount: 1200, date: "2026-12-20", note: "Liquidación semanal" },
+    { id: 10, staffId: 1, type: "liquidacion", amount: 1700, date: "2026-12-20", note: "Liquidación semanal" }
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  const money = value =>
+    "$" + value.toLocaleString("es-MX");
+
+  function parseDate(value) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day);
+  }
+
+  function getWeekStart(date) {
+    const d = new Date(date);
+    const day = d.getDay();
+    d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function getWeekEnd(date) {
+    const d = getWeekStart(date);
+    d.setDate(d.getDate() + 6);
+    d.setHours(23, 59, 59, 999);
+    return d;
+  }
+
+  function formatDate(value) {
+    return parseDate(value).toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function getFilteredMovements() {
+    const staffId = $("staffFilter").value;
+    const type = $("typeFilter").value;
+    const period = $("periodFilter").value;
+
+    const today = new Date();
+    const weekStart = getWeekStart(today);
+    const weekEnd = getWeekEnd(today);
+
+    let customFrom = null;
+    let customTo = null;
+
+    if (period === "custom") {
+      const from = $("dateFrom").value;
+      const to = $("dateTo").value;
+
+      if (from && to && from > to) {
+        $("dateError").classList.remove("hidden");
+        return null;
+      }
+
+      $("dateError").classList.add("hidden");
+
+      if (from) customFrom = parseDate(from);
+
+      if (to) {
+        customTo = parseDate(to);
+        customTo.setHours(23, 59, 59, 999);
+      }
+    }
+
+    return movements.filter(item => {
+      const date = parseDate(item.date);
+
+      if (staffId !== "all" && item.staffId !== Number(staffId)) return false;
+      if (type !== "all" && item.type !== type) return false;
+
+      if (period === "week" && (date < weekStart || date > weekEnd)) return false;
+
+      if (period === "previous") {
+        const previousStart = new Date(weekStart);
+        previousStart.setDate(previousStart.getDate() - 7);
+
+        const previousEnd = new Date(weekStart);
+        previousEnd.setMilliseconds(-1);
+
+        if (date < previousStart || date > previousEnd) return false;
+      }
+
+      if (period === "month") {
+        if (
+          date.getMonth() !== today.getMonth() ||
+          date.getFullYear() !== today.getFullYear()
+        ) return false;
+      }
+
+      if (period === "custom") {
+        if (customFrom && date < customFrom) return false;
+        if (customTo && date > customTo) return false;
+      }
+
+      return true;
+    }).sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function render() {
+    const filtered = getFilteredMovements();
+
+    if (filtered === null) {
+      $("totalPaid").textContent = "—";
+      $("resultCount").textContent = "Revisa las fechas";
+      $("movementRows").innerHTML = "";
+      $("emptyState").classList.add("hidden");
+      $("tableContainer").classList.add("hidden");
+      return;
+    }
+
+    const totalPaid = filtered.reduce((sum, item) => sum + item.amount, 0);
+
+    const selectedStaff = $("staffFilter").value;
+
+    const totalPending = staff
+      .filter(person =>
+        selectedStaff === "all" || person.id === Number(selectedStaff)
+      )
+      .reduce((sum, person) => sum + person.pending, 0);
+
+    $("totalPaid").textContent = money(totalPaid);
+    $("totalPending").textContent = money(totalPending);
+
+    $("resultCount").textContent =
+      filtered.length + (filtered.length === 1 ? " movimiento" : " movimientos");
+
+    $("tableContainer").classList.toggle("hidden", filtered.length === 0);
+    $("emptyState").classList.toggle("hidden", filtered.length > 0);
+
+    $("movementRows").innerHTML = filtered.map(item => {
+      const person = staff.find(s => s.id === item.staffId);
+      const isWithdrawal = item.type === "retiro";
+
+      return `
+        <tr class="hover:bg-gray-50">
+
+          <td class="px-3 sm:px-5 py-3">
+            <span class="font-medium whitespace-nowrap">${person.name}</span>
+          </td>
+
+          <td class="px-3 sm:px-5 py-3">
+            <span class="px-2 py-1 rounded-lg text-xs font-medium whitespace-nowrap
+              ${isWithdrawal
+                ? "bg-yellow-50 text-yellow-700"
+                : "bg-green-50 text-green-700"}">
+              ${isWithdrawal ? "Retiro" : "Liquidación"}
+            </span>
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-gray-500 whitespace-nowrap">
+            ${formatDate(item.date)}
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-gray-500">
+            <span class="block max-w-[130px] truncate">
+              ${item.note || "—"}
+            </span>
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-right font-semibold whitespace-nowrap">
+            ${money(item.amount)}
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-right">
+            <a href="detalle_pago.html?id=${item.id}"
+               class="text-gray-500 hover:text-gray-900 text-xs font-medium whitespace-nowrap">
+              Ver →
+            </a>
+          </td>
+
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function showMovement(id) {
+    const item = movements.find(m => m.id === id);
+    if (!item) return;
+
+    const person = staff.find(s => s.id === item.staffId);
+    const isWithdrawal = item.type === "retiro";
+
+    $("modalContent").innerHTML = `
+      <div class="text-center mb-5">
+        <p class="text-sm text-gray-500">
+          ${isWithdrawal ? "Retiro" : "Liquidación"}
+        </p>
+        <p class="text-3xl font-bold mt-1">
+          ${money(item.amount)}
+        </p>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div class="flex justify-between gap-3">
+          <span class="text-gray-400">Estilista</span>
+          <span class="font-medium">${person.name}</span>
+        </div>
+
+        <div class="flex justify-between gap-3">
+          <span class="text-gray-400">Fecha</span>
+          <span class="font-medium">${formatDate(item.date)}</span>
+        </div>
+
+        <div class="pt-3 border-t border-gray-100">
+          <p class="text-xs text-gray-400 mb-1">Nota</p>
+          <p class="font-medium">${item.note || "Sin nota"}</p>
+        </div>
+      </div>
+    `;
+
+    $("movementModal").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    $("movementModal").classList.add("hidden");
+  }
+
+  // EVENTS
+  ["staffFilter", "typeFilter", "periodFilter", "dateFrom", "dateTo"]
+    .forEach(id => {
+      $(id).addEventListener("change", () => {
+        $("customDates").classList.toggle(
+          "hidden",
+          $("periodFilter").value !== "custom"
+        );
+        render();
+      });
+    });
+
+  $("clearFilters").addEventListener("click", () => {
+    $("staffFilter").value = "all";
+    $("typeFilter").value = "all";
+    $("periodFilter").value = "week";
+    $("dateFrom").value = "";
+    $("dateTo").value = "";
+
+    $("customDates").classList.add("hidden");
+    $("dateError").classList.add("hidden");
+
+    render();
+  });
+
+  $("closeModal").addEventListener("click", closeModal);
+  $("closeModalBottom").addEventListener("click", closeModal);
+
+  $("movementModal").addEventListener("click", event => {
+    if (event.target === $("movementModal")) closeModal();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

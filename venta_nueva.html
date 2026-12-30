@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Registrar venta</title>
+
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            pink: "#F9A8D4",
+                            lilac: "#C4B5FD",
+                            sky: "#7DD3FC",
+                            mint: "#A7F3D0",
+                            yellow: "#FDE68A",
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <style>
+            .step-panel {
+                display: none;
+            }
+
+            .step-panel.active {
+                display: block;
+                animation: fadeIn 0.2s ease;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(5px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .option-card {
+                transition: all 0.15s ease;
+                border: 2px solid transparent;
+            }
+
+            .option-card.selected {
+                border-color: #a78bfa;
+                background-color: #f5f3ff;
+            }
+
+            .option-card:disabled {
+                opacity: 0.5;
+                cursor: not-allowed;
+            }
+        </style>
+    </head>
+
+    <body class="min-h-screen bg-gray-50 text-gray-800">
+        <main class="mx-auto max-w-3xl px-4 py-6 sm:py-10">
+            <!-- PROGRESO -->
+            <div class="mb-3">
+                <div class="mb-2 flex items-center justify-between">
+                    <span
+                        id="stepLabel"
+                        class="text-sm font-semibold text-gray-700"
+                    >
+                        Paso 1 de 5 · Estilista
+                    </span>
+                    <span
+                        id="stepPercent"
+                        class="text-sm font-semibold text-purple-600"
+                    >
+                        20%
+                    </span>
+                </div>
+
+                <div class="h-2 overflow-hidden rounded-full bg-gray-200">
+                    <div
+                        id="progressBar"
+                        class="h-full rounded-full bg-gradient-to-r from-pink via-lilac to-sky transition-all duration-300"
+                        style="width: 20%"
+                    ></div>
+                </div>
+            </div>
+
+            <div class="rounded-3xl bg-white p-5 shadow-sm sm:p-8">
+                <!-- PASO 1: ESTILISTA -->
+                <section id="step1" class="step-panel active">
+                    <div class="mb-3">
+                        <h2 class="text-xl font-bold">
+                            ¿Quién realizó el servicio?
+                        </h2>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Selecciona al estilista.
+                        </p>
+                    </div>
+
+                    <div
+                        id="staffGrid"
+                        class="grid grid-cols-1 gap-3 sm:grid-cols-3"
+                    >
+                        <button
+                            type="button"
+                            data-staff="1"
+                            class="option-card rounded-2xl bg-pink-50 p-5 text-center"
+                        >
+                            <div
+                                class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-pink-100 text-xl font-bold text-pink-600"
+                            >
+                                ML
+                            </div>
+                            <p class="font-semibold">Mariana López</p>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-staff="2"
+                            class="option-card rounded-2xl bg-purple-50 p-5 text-center"
+                        >
+                            <div
+                                class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-purple-100 text-xl font-bold text-purple-600"
+                            >
+                                FR
+                            </div>
+                            <p class="font-semibold">Fernanda Ruiz</p>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-staff="3"
+                            class="option-card rounded-2xl bg-blue-50 p-5 text-center"
+                        >
+                            <div
+                                class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 text-xl font-bold text-blue-600"
+                            >
+                                VG
+                            </div>
+                            <p class="font-semibold">Valeria Gómez</p>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- PASO 2: CLIENTE -->
+                <section id="step2" class="step-panel">
+                    <div class="mb-3">
+                        <h2 class="text-xl font-bold">
+                            ¿Qué tipo de cliente es?
+                        </h2>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Selecciona una opción.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <button
+                            type="button"
+                            data-client="Niño"
+                            class="option-card rounded-2xl bg-sky-50 p-6 text-center"
+                        >
+                            <span class="mb-3 block text-4xl">👦</span>
+                            <span class="font-semibold">Niño</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-client="Niña"
+                            class="option-card rounded-2xl bg-pink-50 p-6 text-center"
+                        >
+                            <span class="mb-3 block text-4xl">👧</span>
+                            <span class="font-semibold">Niña</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-client="Dama"
+                            class="option-card rounded-2xl bg-purple-50 p-6 text-center"
+                        >
+                            <span class="mb-3 block text-4xl">👩</span>
+                            <span class="font-semibold">Dama</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-client="Varón"
+                            class="option-card rounded-2xl bg-mint/30 p-6 text-center"
+                        >
+                            <span class="mb-3 block text-4xl">👨</span>
+                            <span class="font-semibold">Varón</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-8 flex justify-start">
+                        <button
+                            type="button"
+                            onclick="showStep(1)"
+                            class="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                        >
+                            ← Atrás
+                        </button>
+                    </div>
+                </section>
+
+                <!-- PASO 3: TRABAJOS -->
+                <section id="step3" class="step-panel">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold">
+                            ¿Qué trabajos se realizaron?
+                        </h2>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Puedes seleccionar varios trabajos.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                        <button
+                            type="button"
+                            data-service="Corte"
+                            class="option-card rounded-2xl bg-pink-50 p-5 text-center"
+                        >
+                            <span class="mb-2 block text-3xl">✂️</span>
+                            <span class="font-semibold">Corte</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-service="Peinado"
+                            class="option-card rounded-2xl bg-purple-50 p-5 text-center"
+                        >
+                            <span class="mb-2 block text-3xl">💇</span>
+                            <span class="font-semibold">Peinado</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-service="Lavado"
+                            class="option-card rounded-2xl bg-sky-50 p-5 text-center"
+                        >
+                            <span class="mb-2 block text-3xl">🫧</span>
+                            <span class="font-semibold">Lavado</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-service="Trenzas"
+                            class="option-card rounded-2xl bg-yellow-50 p-5 text-center"
+                        >
+                            <span class="mb-2 block text-3xl">🎀</span>
+                            <span class="font-semibold">Trenzas</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-service="Tinte"
+                            class="option-card rounded-2xl bg-pink-50 p-5 text-center"
+                        >
+                            <span class="mb-2 block text-3xl">🎨</span>
+                            <span class="font-semibold">Tinte</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-service="Tratamiento"
+                            class="option-card rounded-2xl bg-mint/30 p-5 text-center"
+                        >
+                            <span class="mb-2 block text-3xl">✨</span>
+                            <span class="font-semibold">Tratamiento</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-8 flex justify-between">
+                        <button
+                            type="button"
+                            onclick="showStep(2)"
+                            class="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                        >
+                            ← Atrás
+                        </button>
+
+                        <button
+                            id="toStep4"
+                            type="button"
+                            onclick="showStep(4)"
+                            disabled
+                            class="rounded-xl bg-purple-600 px-6 py-3 text-sm font-semibold text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-40"
+                        >
+                            Continuar →
+                        </button>
+                    </div>
+                </section>
+
+                <!-- PASO 4: PAGO -->
+                <section id="step4" class="step-panel">
+                    <div class="mb-6">
+                        <h2 class="text-xl font-bold">
+                            ¿Cómo realizó el pago?
+                        </h2>
+                        <p class="mt-1 text-sm text-gray-500">
+                            Selecciona el método de pago.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button
+                            type="button"
+                            data-payment="Efectivo"
+                            class="option-card rounded-2xl bg-mint/30 p-7 text-center"
+                        >
+                            <span class="mb-3 block text-4xl">💵</span>
+                            <span class="font-semibold">Efectivo</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            data-payment="Tarjeta"
+                            class="option-card rounded-2xl bg-sky-50 p-7 text-center"
+                        >
+                            <span class="mb-3 block text-4xl">💳</span>
+                            <span class="font-semibold">Tarjeta</span>
+                        </button>
+                    </div>
+
+                    <div class="mt-8">
+                        <button
+                            type="button"
+                            onclick="showStep(3)"
+                            class="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                        >
+                            ← Atrás
+                        </button>
+                    </div>
+                </section>
+
+                <!-- PASO 5: TOTAL -->
+                <section id="step5" class="step-panel">
+                    <!-- RESUMEN -->
+                    <div
+                        class="mb-6 rounded-2xl bg-gradient-to-r from-pink/15 via-lilac/15 to-sky/20 p-3 sm:p-5"
+                    >
+                        <div class="grid grid-cols-3 gap-2 sm:gap-4">
+                            <div class="min-w-0">
+                                <span class="text-xs font-medium text-gray-500"
+                                    >Estilista</span
+                                >
+                                <p
+                                    id="summaryStaff"
+                                    class="mt-1 truncate text-sm font-bold sm:text-base"
+                                >
+                                    —
+                                </p>
+                            </div>
+
+                            <div class="min-w-0 border-l border-white/70 pl-3">
+                                <span class="text-xs font-medium text-gray-500"
+                                    >Pago</span
+                                >
+                                <p
+                                    id="summaryPayment"
+                                    class="mt-1 truncate text-sm font-bold sm:text-base"
+                                >
+                                    —
+                                </p>
+                            </div>
+
+                            <div class="min-w-0 border-l border-white/70 pl-3">
+                                <span class="text-xs font-medium text-gray-500"
+                                    >Cliente</span
+                                >
+                                <p
+                                    id="summaryClient"
+                                    class="mt-1 truncate text-sm font-bold sm:text-base"
+                                >
+                                    —
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="my-3 border-t border-white/70"></div>
+
+                        <div class="min-w-0">
+                            <span class="text-xs font-medium text-gray-500"
+                                >Trabajos</span
+                            >
+                            <p
+                                id="summaryServices"
+                                class="mt-1 text-sm font-bold sm:text-base"
+                            >
+                                —
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- PRECIOS RÁPIDOS -->
+                    <div class="mb-6">
+                        <label
+                            class="mb-3 block text-sm font-semibold text-gray-700"
+                        >
+                            Precios rápidos
+                        </label>
+
+                        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                            <button
+                                type="button"
+                                data-price="250"
+                                class="option-card rounded-xl bg-pink-50 p-4 text-lg font-bold"
+                            >
+                                $250
+                            </button>
+
+                            <button
+                                type="button"
+                                data-price="200"
+                                class="option-card rounded-xl bg-purple-50 p-4 text-lg font-bold"
+                            >
+                                $200
+                            </button>
+
+                            <button
+                                type="button"
+                                data-price="280"
+                                class="option-card rounded-xl bg-sky-50 p-4 text-lg font-bold"
+                            >
+                                $280
+                            </button>
+
+                            <button
+                                type="button"
+                                data-price="420"
+                                class="option-card rounded-xl bg-mint/30 p-4 text-lg font-bold"
+                            >
+                                $420
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TOTAL -->
+                    <div class="mb-5">
+                        <label
+                            for="total"
+                            class="mb-2 block text-sm font-semibold"
+                        >
+                            Total a cobrar
+                        </label>
+
+                        <div class="relative">
+                            <span
+                                class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-semibold text-gray-400"
+                                >$</span
+                            >
+                            <input
+                                id="total"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                placeholder="0.00"
+                                class="w-full rounded-xl border border-gray-200 py-4 pl-9 pr-4 text-2xl font-bold outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="mb-5">
+                        <label
+                            for="tip"
+                            class="mb-2 block text-sm font-semibold"
+                        >
+                            Propina (opcional)
+                        </label>
+
+                        <div class="relative">
+                            <span
+                                class="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-semibold text-gray-400"
+                                >$</span
+                            >
+                            <input
+                                id="tip"
+                                type="number"
+                                min="0"
+                                step="0.01"
+                                placeholder="0.00"
+                                class="w-full rounded-xl border border-gray-200 py-4 pl-9 pr-4 text-2xl font-bold outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- TICKET -->
+                    <div id="ticketContainer" class="mb-6 hidden">
+                        <label
+                            for="ticket"
+                            class="mb-2 block text-sm font-semibold"
+                        >
+                            Número de ticket
+                        </label>
+
+                        <input
+                            id="ticket"
+                            type="text"
+                            placeholder="Ingresa el número de ticket"
+                            class="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100"
+                        />
+                    </div>
+
+                    <!-- RESUMEN DE IMPORTES -->
+                    <div class="rounded-2xl bg-gray-50 p-5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500"
+                                >Subtotal</span
+                            >
+                            <span id="finalTotal" class="font-bold">$0.00</span>
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="text-sm font-medium text-gray-500"
+                                >Propina</span
+                            >
+                            <span id="finalTip" class="font-semibold"
+                                >$0.00</span
+                            >
+                        </div>
+
+                        <div class="mt-4 border-t border-gray-200 pt-3">
+                            <div class="flex items-center justify-between">
+                                <span class="font-semibold"
+                                    >Total a cobrar</span
+                                >
+                                <span
+                                    id="grandTotal"
+                                    class="text-2xl font-bold text-purple-700"
+                                    >$0.00</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FECHA -->
+                    <p class="mt-4 text-right text-xs text-gray-400">
+                        Venta registrada el <span id="summaryDate"></span>
+                    </p>
+
+                    <div class="mt-8 flex justify-between gap-3">
+                        <button
+                            type="button"
+                            onclick="showStep(4)"
+                            class="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-600 hover:bg-gray-50"
+                        >
+                            ← Atrás
+                        </button>
+
+                        <button
+                            id="createSale"
+                            type="button"
+                            class="rounded-xl bg-purple-600 px-6 py-3 text-sm font-semibold text-white hover:bg-purple-700"
+                        >
+                            Crear venta
+                        </button>
+                    </div>
+
+                    <p
+                        id="errorMessage"
+                        class="mt-4 hidden text-sm font-medium text-red-500"
+                    ></p>
+                </section>
+
+                <!-- CONFIRMACIÓN -->
+                <section id="success" class="hidden py-10 text-center">
+
+                  <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-100 text-4xl text-green-600">
+                      ✓
+                  </div>
+              
+                  <h2 class="text-2xl font-bold text-gray-800">
+                      ¡Venta registrada!
+                  </h2>
+              
+                  <p class="mt-2 text-sm text-gray-500">
+                      La venta se registró correctamente.
+                  </p>
+              
+                  <button
+                      type="button"
+                      onclick="newSale()"
+                      class="mt-8 w-full rounded-xl bg-purple-600 px-6 py-3 font-semibold text-white hover:bg-purple-700"
+                  >
+                      Registrar otra venta
+                  </button>
+              
+              </section>
+            </div>
+        </main>
+
+        <script>
+            const $ = (id) => document.getElementById(id);
+
+            const staff = [
+                {
+                    id: 1,
+                    name: "Mariana López",
+                    initials: "ML",
+                    color: "bg-pink-100 text-pink-600",
+                },
+                {
+                    id: 2,
+                    name: "Fernanda Ruiz",
+                    initials: "FR",
+                    color: "bg-purple-100 text-purple-600",
+                },
+                {
+                    id: 3,
+                    name: "Valeria Gómez",
+                    initials: "VG",
+                    color: "bg-blue-100 text-blue-600",
+                },
+            ];
+
+            const stepNames = {
+                1: "Estilista",
+                2: "Cliente",
+                3: "Trabajos",
+                4: "Método de pago",
+                5: "Total",
+            };
+
+            const state = {
+                stylist: null,
+                client: null,
+                services: [],
+                payment: null,
+                total: "",
+            };
+
+            const money = (value) =>
+                new Intl.NumberFormat("es-MX", {
+                    style: "currency",
+                    currency: "MXN",
+                }).format(Number(value) || 0);
+
+            function showStep(step) {
+                document.querySelectorAll(".step-panel").forEach((panel) => {
+                    panel.classList.remove("active");
+                });
+
+                $("success").classList.add("hidden");
+                $("step" + step).classList.add("active");
+
+                $(
+                    "stepLabel"
+                ).textContent = `Paso ${step} de 5 · ${stepNames[step]}`;
+
+                $("stepPercent").textContent = `${step * 20}%`;
+                $("progressBar").style.width = `${step * 20}%`;
+
+                if (step === 3) {
+                    $("toStep4").disabled = state.services.length === 0;
+                }
+
+                if (step === 5) {
+                    updateSummary();
+                    updateTotal();
+                }
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function updateSummary() {
+                $("summaryStaff").textContent = state.stylist?.name || "—";
+
+                $("summaryPayment").textContent = state.payment || "—";
+
+                $("summaryClient").textContent = state.client || "—";
+
+                $("summaryServices").textContent = state.services.length
+                    ? state.services.join(", ")
+                    : "—";
+
+                $("summaryDate").textContent = new Date().toLocaleString(
+                    "es-MX"
+                );
+            }
+
+            $("tip").addEventListener("input", updateTotal);
+
+            function updateTotal() {
+                const total = Number($("total").value) || 0;
+                const tip = Number($("tip").value) || 0;
+
+                $("finalTotal").textContent = money(total);
+                $("finalTip").textContent = money(tip);
+                $("grandTotal").textContent = money(total + tip);
+
+                state.total = $("total").value;
+                state.tip = $("tip").value;
+            }
+
+            // Selección de estilista
+            document.querySelectorAll("[data-staff]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    document
+                        .querySelectorAll("[data-staff]")
+                        .forEach((item) => {
+                            item.classList.remove("selected");
+                        });
+
+                    button.classList.add("selected");
+
+                    const selected = staff.find(
+                        (item) => item.id === Number(button.dataset.staff)
+                    );
+
+                    state.stylist = selected;
+
+                    showStep(2);
+                });
+            });
+
+            // Selección de cliente
+            document.querySelectorAll("[data-client]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    document
+                        .querySelectorAll("[data-client]")
+                        .forEach((item) => {
+                            item.classList.remove("selected");
+                        });
+
+                    button.classList.add("selected");
+
+                    state.client = button.dataset.client;
+
+                    showStep(3);
+                });
+            });
+
+            // Selección múltiple de trabajos
+            document.querySelectorAll("[data-service]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    const service = button.dataset.service;
+
+                    if (state.services.includes(service)) {
+                        state.services = state.services.filter(
+                            (item) => item !== service
+                        );
+
+                        button.classList.remove("selected");
+                    } else {
+                        state.services.push(service);
+                        button.classList.add("selected");
+                    }
+
+                    $("toStep4").disabled = state.services.length === 0;
+                });
+            });
+
+            // Selección de pago
+            document.querySelectorAll("[data-payment]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    document
+                        .querySelectorAll("[data-payment]")
+                        .forEach((item) => {
+                            item.classList.remove("selected");
+                        });
+
+                    button.classList.add("selected");
+
+                    state.payment = button.dataset.payment;
+
+                    const isCard = state.payment === "Tarjeta";
+
+                    $("ticketContainer").classList.toggle("hidden", !isCard);
+
+                    if (!isCard) {
+                        $("ticket").value = "";
+                    }
+
+                    showStep(5);
+                });
+            });
+
+            // Precios rápidos
+            document.querySelectorAll("[data-price]").forEach((button) => {
+                button.addEventListener("click", () => {
+                    document
+                        .querySelectorAll("[data-price]")
+                        .forEach((item) => {
+                            item.classList.remove("selected");
+                        });
+
+                    button.classList.add("selected");
+
+                    $("total").value = button.dataset.price;
+                    updateTotal();
+                });
+            });
+
+            // Total manual
+            $("total").addEventListener("input", () => {
+                document.querySelectorAll("[data-price]").forEach((item) => {
+                    item.classList.remove("selected");
+                });
+
+                updateTotal();
+            });
+
+            // Crear venta
+            $("createSale").addEventListener("click", () => {
+                $("errorMessage").classList.add("hidden");
+
+                const total = Number($("total").value);
+                const ticket = $("ticket").value.trim();
+
+                if (!Number.isFinite(total) || total <= 0) {
+                    return showError("Ingresa un total válido.");
+                }
+
+                if (state.payment === "Tarjeta" && !ticket) {
+                    return showError("Ingresa el número de ticket.");
+                }
+
+                const sale = {
+                    stylist: state.stylist,
+                    client: state.client,
+                    services: [...state.services],
+                    payment: state.payment,
+                    total,
+                    ticket: state.payment === "Tarjeta" ? ticket : null,
+                    date: new Date().toISOString(),
+                };
+
+                console.log("Nueva venta:", sale);
+
+                $("step5").classList.remove("active");
+                $("success").classList.remove("hidden");
+
+
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+
+            function showError(message) {
+                $("errorMessage").textContent = message;
+                $("errorMessage").classList.remove("hidden");
+            }
+
+            // Reiniciar wizard
+            function newSale() {
+                state.stylist = null;
+                state.client = null;
+                state.services = [];
+                state.payment = null;
+                state.total = "";
+
+                document.querySelectorAll(".option-card").forEach((button) => {
+                    button.classList.remove("selected");
+                });
+
+                $("total").value = "";
+                $("ticket").value = "";
+
+                $("ticketContainer").classList.add("hidden");
+                $("errorMessage").classList.add("hidden");
+
+                $("toStep4").disabled = true;
+
+                updateTotal();
+                showStep(1);
+            }
+        </script>
+    </body>
+</html>
