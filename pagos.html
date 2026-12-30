@@ -63,8 +63,8 @@
         <select id="staffFilter"
                 class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-pink">
           <option value="all">Todas</option>
-          <option value="1">Mariana López</option>
-          <option value="2">Fernanda Ruiz</option>
+          <option value="1">Marleny Yasmin</option>
+          <option value="2">Judith Alavez</option>
           <option value="3">Valeria Gómez</option>
         </select>
       </div>
@@ -230,8 +230,8 @@
   // DATOS DE EJEMPLO
 
   const staff = [
-    { id: 1, name: "Mariana López", pending: 3350 },
-    { id: 2, name: "Fernanda Ruiz", pending: 2800 },
+    { id: 1, name: "Marleny Yasmin", pending: 3350 },
+    { id: 2, name: "Judith Alavez", pending: 2800 },
     { id: 3, name: "Valeria Gómez", pending: 2050 }
   ];
 
@@ -382,44 +382,42 @@
       const isWithdrawal = item.type === "retiro";
 
       return `
-        <tr class="hover:bg-gray-50">
+  <tr class="hover:bg-gray-50 cursor-pointer">
+    <td colspan="5" class="p-0">
+      <a href="detalle_pago.html?id=${item.id}"
+         class="grid grid-cols-[1.2fr_1fr_1fr_1.2fr_1fr] items-center text-inherit">
 
-          <td class="px-3 sm:px-5 py-3">
-            <span class="font-medium whitespace-nowrap">${person.name}</span>
-          </td>
+        <span class="px-3 sm:px-5 py-3 font-medium whitespace-nowrap">
+          ${person.name}
+        </span>
 
-          <td class="px-3 sm:px-5 py-3">
-            <span class="px-2 py-1 rounded-lg text-xs font-medium whitespace-nowrap
-              ${isWithdrawal
-                ? "bg-yellow-50 text-yellow-700"
-                : "bg-green-50 text-green-700"}">
-              ${isWithdrawal ? "Retiro" : "Liquidación"}
-            </span>
-          </td>
+        <span class="px-3 sm:px-5 py-3">
+          <span class="px-2 py-1 rounded-lg text-xs font-medium whitespace-nowrap
+            ${isWithdrawal
+              ? "bg-yellow-50 text-yellow-700"
+              : "bg-green-50 text-green-700"}">
+            ${isWithdrawal ? "Retiro" : "Liquidación"}
+          </span>
+        </span>
 
-          <td class="px-3 sm:px-5 py-3 text-gray-500 whitespace-nowrap">
-            ${formatDate(item.date)}
-          </td>
+        <span class="px-3 sm:px-5 py-3 text-gray-500 whitespace-nowrap">
+          ${formatDate(item.date)}
+        </span>
 
-          <td class="px-3 sm:px-5 py-3 text-gray-500">
-            <span class="block max-w-[130px] truncate">
-              ${item.note || "—"}
-            </span>
-          </td>
+        <span class="px-3 sm:px-5 py-3 text-gray-500">
+          <span class="block max-w-[130px] truncate">
+            ${item.note || "—"}
+          </span>
+        </span>
 
-          <td class="px-3 sm:px-5 py-3 text-right font-semibold whitespace-nowrap">
-            ${money(item.amount)}
-          </td>
+        <span class="px-3 sm:px-5 py-3 text-right font-semibold whitespace-nowrap">
+          ${money(item.amount)}
+        </span>
 
-          <td class="px-3 sm:px-5 py-3 text-right">
-            <a href="detalle_pago.html?id=${item.id}"
-               class="text-gray-500 hover:text-gray-900 text-xs font-medium whitespace-nowrap">
-              Ver →
-            </a>
-          </td>
-
-        </tr>
-      `;
+      </a>
+    </td>
+  </tr>
+`;
     }).join("");
   }
 
