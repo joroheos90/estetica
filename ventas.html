@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pink: "#F9A8D4",
+            lilac: "#C4B5FD",
+            sky: "#7DD3FC",
+            mint: "#A7F3D0",
+            yellow: "#FDE68A"
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<main class="max-w-6xl mx-auto px-3 py-4 sm:px-6 sm:py-8">
+
+  <!-- HEADER -->
+  <header class="mb-4">
+    <a href="index.html" class="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-gray-700 mb-2">
+      ← Inicio
+    </a>
+
+    <div class="flex items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold">Ventas</h1>
+        <p class="text-xs sm:text-sm text-gray-500 mt-0.5">Historial de ventas</p>
+      </div>
+
+      <a href="venta_nueva.html"
+         class="inline-flex items-center gap-1.5 rounded-xl bg-gray-900 text-white px-3 py-2.5 text-xs sm:text-sm font-semibold hover:bg-gray-700 whitespace-nowrap">
+        <span class="text-base">+</span>
+        Nueva venta
+      </a>
+    </div>
+  </header>
+
+  <!-- FILTERS -->
+  <section class="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4 mb-3">
+
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-semibold text-sm">Filtros</h2>
+      <button id="clearFilters" class="text-xs text-gray-400 hover:text-gray-700">
+        Limpiar
+      </button>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+
+      <div class="col-span-2 sm:col-span-1">
+        <label for="staffFilter" class="block text-xs text-gray-500 mb-1">
+          Estilista
+        </label>
+        <select id="staffFilter"
+                class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-pink">
+          <option value="all">Todas</option>
+          <option value="1">Mariana López</option>
+          <option value="2">Fernanda Ruiz</option>
+          <option value="3">Valeria Gómez</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="periodFilter" class="block text-xs text-gray-500 mb-1">
+          Periodo
+        </label>
+        <select id="periodFilter"
+                class="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm bg-white outline-none focus:ring-2 focus:ring-pink">
+          <option value="today">Hoy</option>
+          <option value="week" selected>Esta semana</option>
+          <option value="custom">Personalizado</option>
+          <option value="all">Todo</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- CUSTOM DATES -->
+    <div id="customDates" class="hidden grid grid-cols-2 gap-2.5 mt-3">
+
+      <div>
+        <label for="dateFrom" class="block text-xs text-gray-500 mb-1">Desde</label>
+        <input id="dateFrom" type="date"
+               class="w-full min-w-0 border border-gray-200 rounded-xl px-2.5 py-2.5 text-sm">
+      </div>
+
+      <div>
+        <label for="dateTo" class="block text-xs text-gray-500 mb-1">Hasta</label>
+        <input id="dateTo" type="date"
+               class="w-full min-w-0 border border-gray-200 rounded-xl px-2.5 py-2.5 text-sm">
+      </div>
+
+      <p id="dateError" class="hidden col-span-2 text-xs text-red-500">
+        Revisa el rango de fechas.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- SUMMARY -->
+  <section class="grid grid-cols-2 gap-2.5 mb-4">
+
+    <div class="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4">
+      <p class="text-xs text-gray-500">Total vendido</p>
+      <p id="totalSales" class="text-xl sm:text-2xl font-bold mt-1 tabular-nums">$0</p>
+      <p class="text-[11px] text-gray-400 mt-0.5">Según filtros</p>
+    </div>
+
+    <div class="bg-white border border-gray-100 rounded-2xl p-3 sm:p-4">
+      <p class="text-xs text-gray-500">Ventas</p>
+      <p id="salesCount" class="text-xl sm:text-2xl font-bold mt-1 tabular-nums">0</p>
+      <p class="text-[11px] text-gray-400 mt-0.5">Registros encontrados</p>
+    </div>
+
+  </section>
+
+  <!-- TABLE -->
+  <section class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+
+    <div class="px-3 py-3 sm:p-4 border-b border-gray-100">
+      <h2 class="font-semibold text-sm">Historial</h2>
+      <p id="resultCount" class="text-xs text-gray-400 mt-0.5">0 ventas</p>
+    </div>
+
+    <div id="tableContainer" class="overflow-x-auto">
+
+      <table class="w-full min-w-[650px] text-sm text-left">
+
+        <thead class="bg-gray-50 text-xs text-gray-400">
+          <tr>
+            <th class="px-3 sm:px-5 py-3 font-medium">Estilista</th>
+            <th class="px-3 sm:px-5 py-3 font-medium">Cliente</th>
+            <th class="px-3 sm:px-5 py-3 font-medium">Trabajos</th>
+            <th class="px-3 sm:px-5 py-3 font-medium">Fecha</th>
+            <th class="px-3 sm:px-5 py-3 font-medium">Pago</th>
+            <th class="px-3 sm:px-5 py-3 font-medium text-right">Total</th>
+            <th class="px-3 sm:px-5 py-3"></th>
+          </tr>
+        </thead>
+
+        <tbody id="salesRows" class="divide-y divide-gray-100"></tbody>
+
+      </table>
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-10 px-4">
+      <p class="font-medium text-sm">Sin ventas</p>
+      <p class="text-xs text-gray-400 mt-1">Prueba con otros filtros.</p>
+    </div>
+
+  </section>
+
+  <p class="text-[11px] text-gray-400 text-center mt-3">
+    Datos de ejemplo.
+  </p>
+
+</main>
+
+<script>
+  const staff = [
+    { id: 1, name: "Mariana López" },
+    { id: 2, name: "Fernanda Ruiz" },
+    { id: 3, name: "Valeria Gómez" }
+  ];
+
+  // Datos de demostración.
+  // total incluye trabajos; propina se muestra por separado.
+  const sales = [
+    {
+      id: 101,
+      staffId: 1,
+      date: "2026-12-29",
+      client: "Niña",
+      services: ["Corte", "Peinado"],
+      payment: "Efectivo",
+      subtotal: 300,
+      tip: 30,
+      ticket: ""
+    },
+    {
+      id: 102,
+      staffId: 2,
+      date: "2026-12-29",
+      client: "Niño",
+      services: ["Corte"],
+      payment: "Tarjeta",
+      subtotal: 180,
+      tip: 20,
+      ticket: "TK-102"
+    },
+    {
+      id: 103,
+      staffId: 3,
+      date: "2026-12-29",
+      client: "Dama",
+      services: ["Peinado", "Lavado"],
+      payment: "Efectivo",
+      subtotal: 200,
+      tip: 0,
+      ticket: ""
+    },
+    {
+      id: 104,
+      staffId: 1,
+      date: "2026-12-28",
+      client: "Varón",
+      services: ["Corte"],
+      payment: "Tarjeta",
+      subtotal: 180,
+      tip: 30,
+      ticket: "TK-104"
+    },
+    {
+      id: 105,
+      staffId: 2,
+      date: "2026-12-28",
+      client: "Niña",
+      services: ["Trenzas"],
+      payment: "Efectivo",
+      subtotal: 250,
+      tip: 20,
+      ticket: ""
+    },
+    {
+      id: 106,
+      staffId: 3,
+      date: "2026-12-27",
+      client: "Niño",
+      services: ["Corte", "Lavado"],
+      payment: "Efectivo",
+      subtotal: 260,
+      tip: 15,
+      ticket: ""
+    },
+    {
+      id: 107,
+      staffId: 1,
+      date: "2026-12-26",
+      client: "Dama",
+      services: ["Peinado"],
+      payment: "Tarjeta",
+      subtotal: 120,
+      tip: 10,
+      ticket: "TK-107"
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  const money = value =>
+    "$" + value.toLocaleString("es-MX", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+  function parseDate(value) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day);
+  }
+
+  function getWeekStart(date) {
+    const d = new Date(date);
+    const day = d.getDay();
+    d.setDate(d.getDate() - (day === 0 ? 6 : day - 1));
+    d.setHours(0, 0, 0, 0);
+    return d;
+  }
+
+  function getWeekEnd(date) {
+    const d = getWeekStart(date);
+    d.setDate(d.getDate() + 6);
+    d.setHours(23, 59, 59, 999);
+    return d;
+  }
+
+  function formatDate(value) {
+    return parseDate(value).toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function getFilteredSales() {
+    const staffId = $("staffFilter").value;
+    const period = $("periodFilter").value;
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const weekStart = getWeekStart(today);
+    const weekEnd = getWeekEnd(today);
+
+    let customFrom = null;
+    let customTo = null;
+
+    if (period === "custom") {
+      const from = $("dateFrom").value;
+      const to = $("dateTo").value;
+
+      if (from && to && from > to) {
+        $("dateError").classList.remove("hidden");
+        return null;
+      }
+
+      $("dateError").classList.add("hidden");
+
+      if (from) customFrom = parseDate(from);
+
+      if (to) {
+        customTo = parseDate(to);
+        customTo.setHours(23, 59, 59, 999);
+      }
+    }
+
+    return sales.filter(item => {
+      const date = parseDate(item.date);
+
+      if (staffId !== "all" && item.staffId !== Number(staffId)) {
+        return false;
+      }
+
+      if (period === "today") {
+        if (date.getTime() !== today.getTime()) return false;
+      }
+
+      if (period === "week") {
+        if (date < weekStart || date > weekEnd) return false;
+      }
+
+      if (period === "custom") {
+        if (customFrom && date < customFrom) return false;
+        if (customTo && date > customTo) return false;
+      }
+
+      return true;
+    }).sort((a, b) => b.date.localeCompare(a.date));
+  }
+
+  function render() {
+    const filtered = getFilteredSales();
+
+    if (filtered === null) {
+      $("totalSales").textContent = "—";
+      $("salesCount").textContent = "—";
+      $("resultCount").textContent = "Revisa las fechas";
+      $("salesRows").innerHTML = "";
+      $("tableContainer").classList.add("hidden");
+      $("emptyState").classList.add("hidden");
+      return;
+    }
+
+    const total = filtered.reduce(
+      (sum, item) => sum + item.subtotal + item.tip,
+      0
+    );
+
+    $("totalSales").textContent = money(total);
+    $("salesCount").textContent = filtered.length;
+
+    $("resultCount").textContent =
+      filtered.length + (filtered.length === 1 ? " venta" : " ventas");
+
+    $("tableContainer").classList.toggle("hidden", filtered.length === 0);
+    $("emptyState").classList.toggle("hidden", filtered.length > 0);
+
+    $("salesRows").innerHTML = filtered.map(item => {
+      const person = staff.find(s => s.id === item.staffId);
+
+      return `
+        <tr class="hover:bg-gray-50">
+
+          <td class="px-3 sm:px-5 py-3">
+            <span class="font-medium whitespace-nowrap">${person.name}</span>
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-gray-600 whitespace-nowrap">
+            ${item.client}
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-gray-500">
+            <span class="block max-w-[150px] truncate">
+              ${item.services.join(", ")}
+            </span>
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-gray-500 whitespace-nowrap">
+            ${formatDate(item.date)}
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-gray-600 whitespace-nowrap">
+            ${item.payment}
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-right font-semibold whitespace-nowrap">
+            ${money(item.subtotal + item.tip)}
+          </td>
+
+          <td class="px-3 sm:px-5 py-3 text-right">
+            <a href="detalle_venta.html?id=${item.id}"
+               class="text-gray-500 hover:text-gray-900 text-xs font-medium whitespace-nowrap">
+              Ver →
+            </a>
+          </td>
+
+        </tr>
+      `;
+    }).join("");
+  }
+
+  // EVENTS
+  ["staffFilter", "periodFilter", "dateFrom", "dateTo"].forEach(id => {
+    $(id).addEventListener("change", () => {
+      $("customDates").classList.toggle(
+        "hidden",
+        $("periodFilter").value !== "custom"
+      );
+      render();
+    });
+  });
+
+  $("clearFilters").addEventListener("click", () => {
+    $("staffFilter").value = "all";
+    $("periodFilter").value = "week";
+    $("dateFrom").value = "";
+    $("dateTo").value = "";
+
+    $("customDates").classList.add("hidden");
+    $("dateError").classList.add("hidden");
+
+    render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

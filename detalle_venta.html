@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle de venta</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @media print {
+      body { background: white !important; }
+      .no-print { display: none !important; }
+      .receipt {
+        border: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      @page {
+        size: A4;
+        margin: 20mm;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<main class="max-w-2xl mx-auto px-3 py-4 sm:px-6 sm:py-8">
+
+  <!-- ACTIONS -->
+  <div class="no-print flex items-center justify-between mb-4">
+    <a href="ventas.html"
+       class="text-xs sm:text-sm text-gray-500 hover:text-gray-900">
+      ← Volver a ventas
+    </a>
+
+    <button onclick="window.print()"
+            class="bg-gray-900 text-white rounded-xl px-4 py-2.5 text-xs sm:text-sm font-semibold hover:bg-gray-700">
+      Imprimir
+    </button>
+  </div>
+
+  <!-- RECEIPT -->
+  <section class="receipt bg-white border border-gray-200 rounded-2xl shadow-sm p-4 sm:p-7">
+
+    <!-- HEADER -->
+    <header class="pb-5 border-b border-gray-200">
+      <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">
+        Estética Infantil
+      </p>
+
+      <h1 class="text-xl sm:text-2xl font-bold text-gray-900 mt-1">
+        Detalle de venta
+      </h1>
+
+      <div class="flex justify-between items-end gap-3 mt-4">
+        <div>
+          <p class="text-xs text-gray-400">Folio</p>
+          <p id="saleFolio" class="text-sm font-semibold">VTA-000101</p>
+        </div>
+
+        <div class="text-right">
+          <p class="text-xs text-gray-400">Fecha</p>
+          <p id="saleDate" class="text-sm font-medium">29 dic. 2026</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- STAFF AND CLIENT -->
+    <section class="py-5 border-b border-gray-200">
+      <h2 class="text-sm font-bold text-gray-900 mb-3">
+        Información
+      </h2>
+
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <p class="text-xs text-gray-400">Estilista</p>
+          <p id="staffName" class="text-sm font-semibold mt-1">
+            Mariana López
+          </p>
+        </div>
+
+        <div>
+          <p class="text-xs text-gray-400">Tipo de cliente</p>
+          <p id="clientType" class="text-sm font-semibold mt-1">
+            Niña
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="py-5 border-b border-gray-200">
+      <h2 class="text-sm font-bold text-gray-900 mb-3">
+        Trabajos
+      </h2>
+
+      <div id="servicesList" class="space-y-3">
+      </div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section class="py-5 border-b border-gray-200">
+      <h2 class="text-sm font-bold text-gray-900 mb-3">
+        Pago
+      </h2>
+
+      <div class="flex justify-between gap-3 text-sm">
+        <span class="text-gray-500">Método</span>
+        <span id="paymentMethod" class="font-medium">Efectivo</span>
+      </div>
+
+      <div id="ticketRow" class="hidden flex justify-between gap-3 text-sm mt-3">
+        <span class="text-gray-500">Ticket</span>
+        <span id="paymentTicket" class="font-medium"></span>
+      </div>
+    </section>
+
+    <!-- TOTALS -->
+    <section class="pt-5">
+      <div class="space-y-3 text-sm">
+        <div class="flex justify-between gap-3">
+          <span class="text-gray-500">Subtotal</span>
+          <span id="subtotal" class="font-medium">$300.00</span>
+        </div>
+
+        <div class="flex justify-between gap-3">
+          <span class="text-gray-500">Propina</span>
+          <span id="tip" class="font-medium">$30.00</span>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center gap-3 border-t border-gray-200 mt-4 pt-4">
+        <span class="font-bold text-gray-900">Total</span>
+        <span id="grandTotal" class="text-xl sm:text-2xl font-bold text-gray-900">
+          $330.00
+        </span>
+      </div>
+    </section>
+
+    <footer class="mt-8 pt-4 border-t border-gray-100 text-center">
+      <p class="text-xs text-gray-400">
+        Documento generado por el sistema de administración.
+      </p>
+      <p id="footerFolio" class="text-xs text-gray-400 mt-1">
+        VTA-000101
+      </p>
+    </footer>
+
+  </section>
+
+</main>
+
+<script>
+  const staff = [
+    { id: 1, name: "Mariana López" },
+    { id: 2, name: "Fernanda Ruiz" },
+    { id: 3, name: "Valeria Gómez" }
+  ];
+
+  // Los importes son datos ilustrativos.
+  const sales = [
+    {
+      id: 101,
+      staffId: 1,
+      date: "2026-12-29",
+      client: "Niña",
+      services: [
+        { name: "Corte", price: 180 },
+        { name: "Peinado", price: 120 }
+      ],
+      payment: "Efectivo",
+      subtotal: 300,
+      tip: 30,
+      ticket: ""
+    },
+    {
+      id: 102,
+      staffId: 2,
+      date: "2026-12-29",
+      client: "Niño",
+      services: [
+        { name: "Corte", price: 180 }
+      ],
+      payment: "Tarjeta",
+      subtotal: 180,
+      tip: 20,
+      ticket: "TK-102"
+    },
+    {
+      id: 103,
+      staffId: 3,
+      date: "2026-12-29",
+      client: "Dama",
+      services: [
+        { name: "Peinado", price: 120 },
+        { name: "Lavado", price: 80 }
+      ],
+      payment: "Efectivo",
+      subtotal: 200,
+      tip: 0,
+      ticket: ""
+    },
+    {
+      id: 104,
+      staffId: 1,
+      date: "2026-12-28",
+      client: "Varón",
+      services: [
+        { name: "Corte", price: 180 }
+      ],
+      payment: "Tarjeta",
+      subtotal: 180,
+      tip: 30,
+      ticket: "TK-104"
+    },
+    {
+      id: 105,
+      staffId: 2,
+      date: "2026-12-28",
+      client: "Niña",
+      services: [
+        { name: "Trenzas", price: 250 }
+      ],
+      payment: "Efectivo",
+      subtotal: 250,
+      tip: 20,
+      ticket: ""
+    },
+    {
+      id: 106,
+      staffId: 3,
+      date: "2026-12-27",
+      client: "Niño",
+      services: [
+        { name: "Corte", price: 180 },
+        { name: "Lavado", price: 80 }
+      ],
+      payment: "Efectivo",
+      subtotal: 260,
+      tip: 15,
+      ticket: ""
+    },
+    {
+      id: 107,
+      staffId: 1,
+      date: "2026-12-26",
+      client: "Dama",
+      services: [
+        { name: "Peinado", price: 120 }
+      ],
+      payment: "Tarjeta",
+      subtotal: 120,
+      tip: 10,
+      ticket: "TK-107"
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+
+  const money = value =>
+    "$" + value.toLocaleString("es-MX", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+  function formatDate(value) {
+    const [year, month, day] = value.split("-").map(Number);
+
+    return new Date(year, month - 1, day).toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function showNotFound() {
+    $("saleFolio").textContent = "No encontrado";
+    $("servicesList").innerHTML = `
+      <p class="text-sm text-gray-500">
+        No se encontró la venta solicitada.
+      </p>
+    `;
+    $("staffName").textContent = "—";
+    $("clientType").textContent = "—";
+    $("paymentMethod").textContent = "—";
+    $("subtotal").textContent = "—";
+    $("tip").textContent = "—";
+    $("grandTotal").textContent = "—";
+    $("footerFolio").textContent = "";
+  }
+
+  function renderSale() {
+    const params = new URLSearchParams(window.location.search);
+    const saleId = Number(params.get("id"));
+
+    const sale = sales.find(item => item.id === saleId);
+
+    if (!sale) {
+      showNotFound();
+      return;
+    }
+
+    const person = staff.find(item => item.id === sale.staffId);
+
+    if (!person) {
+      showNotFound();
+      return;
+    }
+
+    const folio = `VTA-${String(sale.id).padStart(6, "0")}`;
+
+    $("saleFolio").textContent = folio;
+    $("footerFolio").textContent = folio;
+    $("saleDate").textContent = formatDate(sale.date);
+
+    $("staffName").textContent = person.name;
+    $("clientType").textContent = sale.client;
+
+    $("paymentMethod").textContent = sale.payment;
+
+    $("servicesList").innerHTML = sale.services.map(service => `
+      <div class="flex justify-between items-center gap-3 text-sm">
+        <span class="text-gray-600">${service.name}</span>
+        <span class="font-medium whitespace-nowrap">${money(service.price)}</span>
+      </div>
+    `).join("");
+
+    $("subtotal").textContent = money(sale.subtotal);
+    $("tip").textContent = money(sale.tip);
+    $("grandTotal").textContent = money(sale.subtotal + sale.tip);
+
+    if (sale.payment === "Tarjeta" && sale.ticket) {
+      $("ticketRow").classList.remove("hidden");
+      $("paymentTicket").textContent = sale.ticket;
+    }
+  }
+
+  renderSale();
+</script>
+
+</body>
+</html>
